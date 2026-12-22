@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.12.3">
+<meta name="generator" content="quarto-1.12.4">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -65,10 +65,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-837c7d2894064223c5fe8cd064444c41.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-76451c81870f5f37bbc4b404981cfbce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0089cdb43f6a2409a1b8d90557d1f3e8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -231,7 +231,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./10-devops-role.html" class="sidebar-item-text sidebar-link active">
+  <a href="./10-devops-role.html" class="sidebar-item-text sidebar-link active" aria-current="page">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Role of DevOps</span></span></a>
   </div>
 </li>
@@ -293,7 +293,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#why-devops-matters-for-ml-systems" id="toc-why-devops-matters-for-ml-systems" class="nav-link active" data-scroll-target="#why-devops-matters-for-ml-systems"><span class="header-section-number">10.1</span> Why DevOps Matters for ML Systems</a></li>
+  <li><a href="#why-devops-matters-for-ml-systems" id="toc-why-devops-matters-for-ml-systems" class="nav-link active" aria-current="location" data-scroll-target="#why-devops-matters-for-ml-systems"><span class="header-section-number">10.1</span> Why DevOps Matters for ML Systems</a></li>
   <li><a href="#the-value-of-devops-in-ml-systems" id="toc-the-value-of-devops-in-ml-systems" class="nav-link" data-scroll-target="#the-value-of-devops-in-ml-systems"><span class="header-section-number">10.2</span> The Value of DevOps in ML Systems</a></li>
   <li><a href="#key-concepts-of-devops-for-ml" id="toc-key-concepts-of-devops-for-ml" class="nav-link" data-scroll-target="#key-concepts-of-devops-for-ml"><span class="header-section-number">10.3</span> Key Concepts of DevOps for ML</a></li>
   <li><a href="#challenges-in-devops-for-ml" id="toc-challenges-in-devops-for-ml" class="nav-link" data-scroll-target="#challenges-in-devops-for-ml"><span class="header-section-number">10.4</span> Challenges in DevOps for ML</a></li>
@@ -1009,8 +1009,14 @@ ul.task-list li input[type="checkbox"] {
           if (!link.classList.contains('no-external-icon')) {
           }
         }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
+      }
+      // Describe every link that opens a new tab, including the navigation
+      // links the selector above leaves without an external icon. Dropdown
+      // toggles open their menu instead of following the link.
+      var allLinks = (root || window.document).querySelectorAll('a[href]:not([data-bs-toggle="dropdown"])');
+      for (var j = 0; j < allLinks.length; j++) {
+        if (opensNewContext(allLinks[j])) {
+          describeNewWindow(allLinks[j]);
         }
       }
       };

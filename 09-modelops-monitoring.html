@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.12.3">
+<meta name="generator" content="quarto-1.12.4">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -100,10 +100,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-837c7d2894064223c5fe8cd064444c41.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-76451c81870f5f37bbc4b404981cfbce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0089cdb43f6a2409a1b8d90557d1f3e8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -252,7 +252,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./09-modelops-monitoring.html" class="sidebar-item-text sidebar-link active">
+  <a href="./09-modelops-monitoring.html" class="sidebar-item-text sidebar-link active" aria-current="page">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Model Monitoring</span></span></a>
   </div>
 </li>
@@ -328,7 +328,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#why-is-model-monitoring-important" id="toc-why-is-model-monitoring-important" class="nav-link active" data-scroll-target="#why-is-model-monitoring-important"><span class="header-section-number">9.1</span> Why is Model Monitoring Important?</a>
+  <li><a href="#why-is-model-monitoring-important" id="toc-why-is-model-monitoring-important" class="nav-link active" aria-current="location" data-scroll-target="#why-is-model-monitoring-important"><span class="header-section-number">9.1</span> Why is Model Monitoring Important?</a>
   <ul class="collapse">
   <li><a href="#key-reasons-for-model-monitoring" id="toc-key-reasons-for-model-monitoring" class="nav-link" data-scroll-target="#key-reasons-for-model-monitoring">Key Reasons for Model Monitoring</a></li>
   <li><a href="#types-of-model-monitoring" id="toc-types-of-model-monitoring" class="nav-link" data-scroll-target="#types-of-model-monitoring">Types of Model Monitoring</a></li>
@@ -2119,8 +2119,14 @@ Figure&nbsp;9.6: Snapshot of the model performance drift report.
           if (!link.classList.contains('no-external-icon')) {
           }
         }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
+      }
+      // Describe every link that opens a new tab, including the navigation
+      // links the selector above leaves without an external icon. Dropdown
+      // toggles open their menu instead of following the link.
+      var allLinks = (root || window.document).querySelectorAll('a[href]:not([data-bs-toggle="dropdown"])');
+      for (var j = 0; j < allLinks.length; j++) {
+        if (opensNewContext(allLinks[j])) {
+          describeNewWindow(allLinks[j]);
         }
       }
       };
